@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+<section class="row between">
+  <div>
+    <h1>Companies Marketplace</h1>
+    <p>Join one virtual company and start shipping production work.</p>
+  </div>
+  <% if (membership) { %><a class="button" href="/dashboard">Go to dashboard</a><% } %>
+</section>
+<form class="card" method="get" action="/companies">
+  <label>Filter by role
+    <select name="role" onchange="this.form.submit()">
+      <option value="">All roles</option>
+      <% roles.forEach(r => { %>
+        <option value="<%= r.name %>" <%= selectedRole===r.name ? 'selected' : '' %>><%= r.name %></option>
+      <% }) %>
+    </select>
+  </label>
+</form>
+<div class="grid cards-3">
+<% companies.forEach(c => { %>
+  <article class="card">
+    <h3><a href="/companies/<%= c.id %>"><%= c.name %></a></h3>
+    <p><%= c.description %></p>
+    <p><strong><%= c.product_type %></strong> · <%= c.scale %></p>
+    <p class="metrics">Rep <%= c.reputation %> | Rel <%= c.reliability %> | Vel <%= c.velocity %> | SecRisk <%= c.security_risk %> | Debt <%= c.tech_debt %></p>
+    <ul>
+      <% companyRoles.filter(x=>x.company_id===c.id).forEach(cr => { %>
+      <li><%= cr.name %> (<%= cr.openings %>)</li>
+      <% }) %>
+    </ul>
+  </article>
+<% }) %>
+</div>
+<%- include('../partials/footer') %>

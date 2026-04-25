@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<section class="card narrow">
+  <h1>Settings</h1>
+  <% if (saved) { %><p class="notice">Saved.</p><% } %>
+  <form method="post" action="/settings" class="grid">
+    <label>Name<input name="name" value="<%= profile.name %>" /></label>
+    <label>Email<input value="<%= profile.email %>" disabled /></label>
+    <label>Country<input name="country" value="<%= profile.country %>" /></label>
+    <label>Timezone<input name="timezone" value="<%= profile.timezone %>" /></label>
+    <button>Save profile</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

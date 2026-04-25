@@ -1,0 +1,6 @@
+<%- include('../partials/header') %>
+<section class="card"><h1>History</h1><p>Full record of decisions and outcomes.</p></section>
+<section class="card"><h2>Tasks</h2><% tasks.forEach(t=> { %><p><a href="/tasks/<%= t.id %>"><%= t.title %></a> · <%= t.status %> · <%= t.current_phase %></p><% }) %></section>
+<section class="card"><h2>Company health timeline</h2><% health.forEach(h=> { %><p><%= h.reason %>: Rep <%= h.delta_reputation %>, Rel <%= h.delta_reliability %>, Vel <%= h.delta_velocity %>, SecRisk <%= h.delta_security_risk %>, Debt <%= h.delta_tech_debt %></p><% }) %></section>
+<section class="card"><h2>Performance timeline</h2><% perf.forEach(p=> { %><p><%= p.reason %>: <%= p.score_delta %></p><% }) %></section>
+<%- include('../partials/footer') %>
