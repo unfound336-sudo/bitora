@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<section class="row between">
+  <div>
+    <h1>Engineer Dashboard</h1>
+    <p><%= membership.company_name %> · <%= membership.role_name %> · <%= membership.level %></p>
+  </div>
+  <form method="post" action="/tasks/start"><button>Start New Task</button></form>
+</section>
+<div class="grid cards-3">
+  <article class="card"><h3>Performance</h3><p class="big"><%= membership.performance_score %></p></article>
+  <article class="card"><h3>Health</h3><p>Rep <%= membership.reputation %> Rel <%= membership.reliability %> Vel <%= membership.velocity %></p></article>
+  <article class="card"><h3>Risk</h3><p>Sec <%= membership.security_risk %> Debt <%= membership.tech_debt %></p></article>
+</div>
+<section class="card">
+  <h2>Active tasks</h2>
+  <% if (!activeTasks.length) { %><p>No active tasks. Start one.</p><% } %>
+  <% activeTasks.forEach(t => { %><p><a href="/tasks/<%= t.id %>"><%= t.title %></a> · <%= t.current_phase %></p><% }) %>
+</section>
+<section class="card"><h2>Past tasks</h2><% pastTasks.forEach(t=> { %><p><%= t.title %> · score <%= t.evaluation_score || '-' %></p><% }) %></section>
+<section class="card"><h2>Past incidents</h2><% pastIncidents.forEach(i=> { %><p><%= i.severity %> · <%= i.title %></p><% }) %></section>
+<section class="card"><h2>Career progress</h2><% progression.forEach(p=> { %><p><%= p.level %> · avg <%= p.average_score.toFixed(1) %> · impact <%= p.impact_score.toFixed(1) %></p><% }) %></section>
+<%- include('../partials/footer') %>

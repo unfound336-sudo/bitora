@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h1><%= task.title %></h1>
+  <p><strong>Task type:</strong> <%= task.task_type %> · <strong>Status:</strong> <%= task.status %> · <strong>Current phase:</strong> <%= task.current_phase %></p>
+  <p><strong>Business context:</strong> <%= task.business_context %></p>
+  <p><strong>Problem:</strong> <%= task.problem_description %></p>
+  <p><strong>Constraints:</strong> <%= task.constraints %></p>
+  <p><strong>Success metrics:</strong> <%= task.success_metrics %></p>
+  <p><strong>Implementation requirements:</strong> <%= task.implementation_requirements %></p>
+</section>
+<section class="card">
+  <h2>Phase lifecycle</h2>
+  <div class="row wrap">
+    <% phases.forEach(p=> { %><span class="badge <%= p.status %>"><%= p.phase_name %>: <%= p.status %> (attempts <%= p.attempts %>)</span><% }) %>
+  </div>
+</section>
+<% if (task.status === 'active' && task.current_phase !== 'Evaluation') { %>
+<section class="card">
+  <h2><%= task.current_phase %> submission</h2>
+  <% if (task.current_phase === 'Incident' && incident) { %>
+    <p><strong><%= incident.title %></strong> · <%= incident.severity %></p>
+    <p>Affected users: <%= incident.affected_users %> · Revenue impact: $<%= incident.revenue_impact %></p>
+    <p>Symptoms: <%= incident.symptoms %></p>
+    <p>Logs: <code><%= incident.simulated_logs %></code></p>
+    <p>Business impact: <%= incident.business_impact %></p>
+  <% } %>
+  <form method="post" action="/tasks/<%= task.id %>/submit/<%= task.current_phase %>" class="grid">
+    <textarea name="content" rows="14" placeholder="Submit detailed response..." required></textarea>
+    <button>Submit <%= task.current_phase %></button>
+  </form>
+</section>
+<% } %>
+<% if (task.current_phase === 'Evaluation' && task.status === 'active') { %>
+<section class="card"><h2>Final evaluation</h2><p>Run evaluation to finalize score and update company state.</p><form method="post" action="/tasks/<%= task.id %>/evaluate"><button>Run Evaluation</button></form></section>
+<% } %>
+<section class="card">
+  <h2>Code review feedback</h2>
+  <% if (review) { %>
+    <p>Accepted: <%= review.accepted ? 'Yes' : 'No' %> · Score <%= review.score %></p>
+    <p>Performance: <%= review.performance_issues %></p>
+    <p>Security: <%= review.security_issues %></p>
+    <p>Architecture: <%= review.architecture_issues %></p>
+    <p>Readability: <%= review.readability_issues %></p>
+    <p>Edge cases: <%= review.edge_cases %></p>
+  <% } else { %><p>No review yet.</p><% } %>
+</section>
+<section class="card">
+  <h2>Submission history</h2>
+  <% submissions.forEach(s=> { %>
+    <article class="submission">
+      <p><strong><%= s.phase_name %></strong> · accepted <%= s.accepted ? 'yes' : 'no' %> · score <%= s.score %></p>
+      <p><%= s.feedback %></p>
+    </article>
+  <% }) %>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<section class="card narrow">
+  <h1>Set new password</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form method="post" class="grid">
+    <label>New password<input name="password" type="password" required /></label>
+    <button>Update password</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+<section class="card narrow">
+  <h1>Reset password</h1>
+  <form method="post" action="/forgot-password" class="grid">
+    <label>Email<input name="email" type="email" required /></label>
+    <button>Generate reset link</button>
+  </form>
+  <% if (token) { %>
+    <p class="notice">Use this reset URL: <code>/reset-password/<%= token %></code></p>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

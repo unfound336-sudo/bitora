@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h1><%= company.name %></h1>
+  <p><%= company.description %></p>
+  <p><strong>Product:</strong> <%= company.product_type %> · <strong>Scale:</strong> <%= company.scale %></p>
+  <p><strong>Tech stack:</strong> <%= company.tech_stack %></p>
+  <h3>Health metrics</h3>
+  <p class="metrics">Reputation <%= company.reputation %> | Reliability <%= company.reliability %> | Velocity <%= company.velocity %> | Security Risk <%= company.security_risk %> | Tech Debt <%= company.tech_debt %></p>
+</section>
+<section class="card">
+  <h2>Open roles</h2>
+  <div class="grid cards-2">
+    <% roles.forEach(r => { %>
+      <form method="post" action="/apply" class="card">
+        <p><strong><%= r.name %></strong> · openings <%= r.openings %></p>
+        <input type="hidden" name="companyId" value="<%= company.id %>" />
+        <input type="hidden" name="roleId" value="<%= r.role_id %>" />
+        <button <%= membership ? 'disabled' : '' %>><%= membership ? 'Already Employed' : 'Apply & Join Instantly' %></button>
+      </form>
+    <% }) %>
+  </div>
+</section>
+<section class="card">
+  <h2>Past incidents</h2>
+  <% if (!incidents.length) { %><p>No incidents yet.</p><% } %>
+  <% incidents.forEach(i => { %><p><strong><%= i.severity %></strong> - <%= i.title %></p><% }) %>
+</section>
+<%- include('../partials/footer') %>
